@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- TODO: Add your own page title and website description. -->
+    <title>[YOUR NAME] | Ms. Pac-Man Portfolio | Projects</title>
+    <meta name="description" content="[YOUR WEBSITE DESCRIPTION]">
+    <meta name="theme-color" content="#080a12">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/maze.js" defer>
+    </script>
+    <script src="js/config.js" defer>
+    </script>
+    <script src="js/scroll-model.js" defer>
+    </script>
+    <script src="js/motion.js" defer></script>
+    <script src="js/renderer.js" defer>
+    </script>
+    <script src="js/app.js" defer>
+    </script>
+  </head>
+  <body data-entry="projects" data-color="pink">
+    <a class="skip-link" href="#main">Skip to portfolio content</a>
+    <!-- The whole viewport is the game world. These HTML cards are its readable UI. -->
+    <div class="arcade-world" aria-hidden="true">
+      <canvas id="maze-canvas">
+      </canvas>
+      <div class="world-shading">
+      </div>
+      <div class="scanlines">
+      </div>
+    </div>
+    <header class="arcade-hud" id="arcade-hud">
+      <!-- TODO: Replace the initials. GitHub links are configured in js/config.js. -->
+      <a class="brand" href="#home" data-jump aria-label="Home">
+        <span class="ms-mark" aria-hidden="true">
+          <i>
+          </i>
+        </span>
+        <span>[YOUR INITIALS]<small>SCROLL / PLAY / EXPLORE</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" data-jump aria-current="location">Home</a>
+        <a href="#about" data-jump>About</a>
+        <a href="#projects" data-jump>Projects</a>
+        <a href="#skills" data-jump>Skills</a>
+        <a href="#finish" data-jump>Level clear</a>
+      </nav>
+      <div class="scoreboard">
+        <div>
+          <span>1UP</span>
+          <strong id="score">000000</strong>
+        </div>
+        <div>
+          <span>DOTS LEFT</span>
+          <strong id="dots-left">330</strong>
+        </div>
+      </div>
+      <details class="hud-options">
+        <summary aria-label="Arcade settings">&#8943;</summary>
+        <div>
+          <button type="button" id="motion-toggle" aria-pressed="false">Pause motion</button>
+          <button type="button" id="sound-toggle" aria-pressed="false">Sound: off</button>
+          <button type="button" id="popup-toggle" aria-pressed="true">Event pop-ups: on</button>
+        </div>
+      </details>
+    </header>
+    <div class="run-status">
+      <button class="event-reopen" id="event-reopen" type="button" aria-label="Show the current arcade event">
+        <span class="status-pac" aria-hidden="true">
+        </span>
+        <span id="current-event">READY!</span>
+      </button>
+      <span class="run-chapter" id="current-chapter">01 / HOME</span>
+      <span class="scroll-progress">
+        <label for="run-progress">RUN</label>
+        <progress id="run-progress" max="100" value="0">0%</progress>
+      </span>
+    </div>
+    <main id="main">
+      <!-- HOME: your required profile photo and short introduction. -->
+      <section id="home" class="arcade-step step-home" data-stage="0" aria-labelledby="home-title" tabindex="-1">
+        <div class="home-window">
+          <p class="eyebrow">
+            <span class="tiny-bow" aria-hidden="true">
+            </span> MS. PAC-MAN / A PERSONAL PORTFOLIO</p>
+          <!-- TODO: Replace these name lines with your name. -->
+          <h1 id="home-title">
+            <span>[YOUR</span>
+            <span class="pink-text">NAME]<b>.</b>
+            </span>
+          </h1>
+          <!-- TODO: Write your title and introduction in your own words. -->
+          <p class="hero-role">[YOUR TITLE / FIELD OF STUDY]</p>
+          <p class="hero-intro placeholder-copy" id="home-summary">[WRITE YOUR OWN SHORT INTRODUCTION HERE]</p>
+          <div class="button-row">
+            <a class="button button-pink" href="#about" data-jump>Scroll to play <span aria-hidden="true">&#8595;</span>
+            </a>
+            <a class="button button-outline" href="#projects" data-jump>Jump to projects <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <div class="profile-row">
+            <!-- TODO: Replace with your actual profile photo and alt text. -->
+            <img src="assets/images/profile-placeholder.svg" width="68" height="68" alt="Placeholder for your profile photo">
+            <div>
+              <span class="eyebrow">PLAYER PROFILE</span>
+              <p>[YOUR NAME]</p>
+              <span>[YOUR SCHOOL / LOCATION]</span>
+            </div>
+          </div>
+          <p class="control-note">SCROLL TO MOVE <span>/</span> STOP TO READ <span>/</span> SCROLL BACK TO REWIND</p>
+        </div>
+      </section>
+      <!-- ABOUT: the first power pellet opens this profile window as you arrive. -->
+      <section id="about" class="arcade-step" data-stage="1" aria-labelledby="about-title" tabindex="-1">
+        <article class="info-window">
+          <div class="window-top">
+            <span>02 / ABOUT</span>
+            <span class="event-chip">POWER PELLET<b>+50</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <p class="eyebrow">ABOUT / BACKGROUND</p>
+            <h2 id="about-title">[YOUR BACKGROUND HEADING]</h2>
+            <!-- TODO: Write your own About introduction and background. -->
+            <p class="placeholder-copy">[WRITE YOUR OWN ABOUT PAGE INTRODUCTION]</p>
+            <p id="background-summary" class="placeholder-copy">[WRITE YOUR BACKGROUND IN YOUR OWN WORDS]</p>
+            <dl class="detail-list">
+              <div>
+                <dt>School</dt>
+                <dd>[YOUR SCHOOL]</dd>
+              </div>
+              <div>
+                <dt>Program</dt>
+                <dd>[YOUR PROGRAM]</dd>
+              </div>
+              <div>
+                <dt>Year</dt>
+                <dd>[YOUR YEAR OF STUDY]</dd>
+              </div>
+            </dl>
+            <a class="step-next" href="#qualifications" data-jump>Next encounter <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section id="qualifications" class="arcade-step" data-stage="2" aria-labelledby="qualifications-title" tabindex="-1">
+        <article class="info-window">
+          <div class="window-top">
+            <span>03 / QUALIFICATIONS</span>
+            <span class="event-chip">GHOST CAUGHT<b>+200</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <p class="eyebrow">ABOUT / QUALIFICATIONS</p>
+            <h2 id="qualifications-title">[YOUR QUALIFICATIONS HEADING]</h2>
+            <!-- TODO: Add your real qualifications, courses, awards, or certificates. -->
+            <p class="placeholder-copy">[WRITE ABOUT YOUR QUALIFICATIONS]</p>
+            <ul class="placeholder-list">
+              <li>[QUALIFICATION / COURSE / CERTIFICATE]</li>
+              <li>[QUALIFICATION / COURSE / CERTIFICATE]</li>
+            </ul>
+            <a class="step-next" href="#activities" data-jump>Follow the fruit <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section id="activities" class="arcade-step" data-stage="3" aria-labelledby="activities-title" tabindex="-1">
+        <article class="info-window">
+          <div class="window-top">
+            <span>04 / ACTIVITIES</span>
+            <span class="event-chip">FRUIT BONUS<b>+300</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <p class="eyebrow">ABOUT / ACTIVITIES</p>
+            <h2 id="activities-title">[YOUR ACTIVITIES HEADING]</h2>
+            <!-- TODO: Describe activities you actually conducted, in this course or elsewhere. -->
+            <p class="placeholder-copy">[WRITE ABOUT YOUR ACTIVITIES]</p>
+            <ul class="placeholder-list">
+              <li>[ACTIVITY / YOUR ROLE / DATE]</li>
+              <li>[ACTIVITY / YOUR ROLE / DATE]</li>
+            </ul>
+            <a class="step-next" href="#projects" data-jump>Enter the projects <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section class="arcade-step step-project" id="projects" data-stage="4" aria-labelledby="project-1-title" tabindex="-1">
+        <article class="info-window project-window" id="project-1-card" data-project="1">
+          <div class="window-top">
+            <span>05 / PROJECT 1</span>
+            <span class="event-chip">POWER PELLET<b>+50</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <p class="eyebrow">PROJECTS</p>
+            <p class="placeholder-copy">[WRITE YOUR OWN PROJECTS INTRODUCTION]</p>
+            <!-- TODO: Replace the title, image, alt text, description, date, contribution, and URL. -->
+            <h2 id="project-1-title">[YOUR PROJECT 1 TITLE]</h2>
+            <div class="project-image">
+              <img src="assets/images/project-1-placeholder.svg" width="900" height="600" alt="Placeholder for your Project 1 screenshot" loading="lazy">
+              <span>[YOUR PROJECT 1 IMAGE]</span>
+            </div>
+            <p class="project-date">[DATE]</p>
+            <p class="placeholder-copy" id="project-1-summary">[WRITE YOUR PROJECT 1 DESCRIPTION IN YOUR OWN WORDS]</p>
+            <details class="project-details">
+              <summary>My contribution + tools</summary>
+              <p>[DESCRIBE YOUR OWN CONTRIBUTION]</p>
+              <ul class="skill-tags">
+                <li>[TOOL / SKILL]</li>
+                <li>[TOOL / SKILL]</li>
+              </ul>
+            </details>
+            <!-- TODO: Add the real project URL and remove data-placeholder-link. -->
+            <a class="text-link" href="#projects" data-placeholder-link>Project link [ADD URL] <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="step-next" href="#project-2" data-jump>Continue the run <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section class="arcade-step step-project" id="project-2" data-stage="5" aria-labelledby="project-2-title" tabindex="-1">
+        <article class="info-window project-window" id="project-2-card" data-project="2">
+          <div class="window-top">
+            <span>06 / PROJECT 2 / HOUR OF CODE</span>
+            <span class="event-chip">GHOST CAUGHT<b>+400</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <!-- TODO: Replace the title, image, alt text, description, date, contribution, and URL. -->
+            <h2 id="project-2-title">[YOUR HOUR OF CODE TITLE]</h2>
+            <div class="project-image">
+              <img src="assets/images/project-2-placeholder.svg" width="900" height="600" alt="Placeholder for your Hour of Code photo or screenshot" loading="lazy">
+              <span>[YOUR HOUR OF CODE IMAGE]</span>
+            </div>
+            <p class="project-date">[DATE]</p>
+            <p class="placeholder-copy" id="project-2-summary">[WRITE YOUR HOUR OF CODE DESCRIPTION IN YOUR OWN WORDS]</p>
+            <details class="project-details">
+              <summary>My contribution + tools</summary>
+              <p>[DESCRIBE YOUR OWN CONTRIBUTION]</p>
+              <ul class="skill-tags">
+                <li>[TOOL / SKILL]</li>
+                <li>[TOOL / SKILL]</li>
+              </ul>
+            </details>
+            <!-- TODO: Add the real project URL and remove data-placeholder-link. -->
+            <a class="text-link" href="#project-2" data-placeholder-link>Project link [ADD URL] <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="step-next" href="#project-3" data-jump>Continue the run <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section class="arcade-step step-project" id="project-3" data-stage="6" aria-labelledby="project-3-title" tabindex="-1">
+        <article class="info-window project-window" id="project-3-card" data-project="3">
+          <div class="window-top">
+            <span>07 / PROJECT 3 / ROBOTICS</span>
+            <span class="event-chip">GHOST CAUGHT<b>+800</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <!-- TODO: Replace the title, image, alt text, description, date, contribution, and URL. -->
+            <h2 id="project-3-title">[YOUR ROBOTICS PROJECT TITLE]</h2>
+            <div class="project-image">
+              <img src="assets/images/project-3-placeholder.svg" width="900" height="600" alt="Placeholder for your Robotics project photo or screenshot" loading="lazy">
+              <span>[YOUR ROBOTICS IMAGE]</span>
+            </div>
+            <p class="project-date">[DATE]</p>
+            <p class="placeholder-copy" id="project-3-summary">[WRITE YOUR ROBOTICS DESCRIPTION IN YOUR OWN WORDS]</p>
+            <details class="project-details">
+              <summary>My contribution + tools</summary>
+              <p>[DESCRIBE YOUR OWN CONTRIBUTION]</p>
+              <ul class="skill-tags">
+                <li>[TOOL / SKILL]</li>
+                <li>[TOOL / SKILL]</li>
+              </ul>
+            </details>
+            <!-- TODO: Add the real project URL and remove data-placeholder-link. -->
+            <a class="text-link" href="#project-3" data-placeholder-link>Project link [ADD URL] <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="step-next" href="#skills" data-jump>Continue the run <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section id="skills" class="arcade-step" data-stage="7" aria-labelledby="skills-title" tabindex="-1">
+        <article class="info-window">
+          <div class="window-top">
+            <span>08 / SKILLS</span>
+            <span class="event-chip">FRUIT BONUS<b>+500</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <p class="eyebrow">ABOUT / SKILLS</p>
+            <h2 id="skills-title">[YOUR SKILLS HEADING]</h2>
+            <!-- TODO: Add your own skills and examples of how you used them. -->
+            <p id="skills-summary" class="placeholder-copy">[WRITE ABOUT YOUR SKILLS]</p>
+            <ul class="skill-tags">
+              <li>[SKILL]</li>
+              <li>[SKILL]</li>
+              <li>[SKILL]</li>
+            </ul>
+            <a class="step-next" href="#finish" data-jump>Clear the level <span aria-hidden="true">&#8595;</span>
+            </a>
+          </div>
+        </article>
+      </section>
+      <section id="finish" class="arcade-step step-finish" data-stage="8" aria-labelledby="finish-title" tabindex="-1">
+        <article class="info-window finish-window">
+          <div class="window-top">
+            <span>09 / FINALE</span>
+            <span class="event-chip">LEVEL CLEAR<b>01</b>
+            </span>
+          </div>
+          <div class="window-content">
+            <p class="eyebrow">ALL DOTS CLEARED / PORTFOLIO COMPLETE</p>
+            <h2 id="finish-title" class="clear-title">LEVEL<br>
+              <span>CLEAR!</span>
+            </h2>
+            <div class="final-score">
+              <span>FINAL SCORE</span>
+              <strong id="final-score">005660</strong>
+            </div>
+            <!-- TODO: Add your own closing line and optional contact introduction. -->
+            <h3>[YOUR CLOSING LINE]</h3>
+            <p class="placeholder-copy" id="contact-summary">[WRITE YOUR OWN CONTACT INTRODUCTION]</p>
+            <div class="button-row">
+              <a class="button button-pink" href="https://github.com/Retaj75" data-github-profile target="_blank" rel="noopener noreferrer">GitHub / <span data-github-username>Retaj75</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a class="button button-outline" href="#home" data-jump data-replay>Replay <span aria-hidden="true">&#8634;</span>
+              </a>
+            </div>
+            <p class="finish-note">Home, About, and all three course projects are available throughout the run.</p>
+          </div>
+        </article>
+      </section>
+      <p id="link-status" class="visually-hidden" role="status" aria-live="polite">
+      </p>
+    </main>
+    <footer class="site-footer">
+      <!-- TODO: Replace the footer with your name and year. -->
+      <p>&copy; [YEAR] [YOUR NAME]</p>
+      <span class="footer-pellets" aria-hidden="true">
+        <i>
+        </i>
+        <i>
+        </i>
+        <i>
+        </i>
+        <span class="ms-mark">
+          <i>
+          </i>
+        </span>
+      </span>
+      <div>
+        <a href="https://github.com/Retaj75" data-github-profile target="_blank" rel="noopener noreferrer">GitHub / <span data-github-username>Retaj75</span> &#8599;</a>
+        <a class="repo-icon" href="https://github.com/Retaj75/Retaj75.github.io" data-github-repo target="_blank" rel="noopener noreferrer" aria-label="Website GitHub repository (opens in a new tab)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.73 1.16 1.73 1.16 1.01 1.73 2.64 1.23 3.29.94.1-.73.4-1.23.72-1.51-2.5-.28-5.12-1.25-5.12-5.54 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.63 5.25-5.14 5.53.41.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/>
+          </svg>
+        </a>
+      </div>
+    </footer>
+    <!-- Event references are non-modal: scrolling and reading are never blocked. -->
+    <aside id="arcade-popup" class="arcade-popup" aria-labelledby="popup-title" hidden>
+      <button id="popup-close" type="button" aria-label="Close arcade event">&#215;</button>
+      <span id="popup-kind" class="eyebrow">POWER PELLET</span>
+      <h2 id="popup-title">
+      </h2>
+      <p id="popup-copy">
+      </p>
+      <a id="popup-link" href="#about" data-jump>Read this section <span aria-hidden="true">&#8599;</span>
+      </a>
+    </aside>
+    <p id="event-status" class="visually-hidden" role="status" aria-live="polite">
+    </p>
+    <noscript>
+      <p class="noscript-note">All portfolio content is readable without JavaScript. The scroll-controlled arcade animation requires JavaScript.</p>
+    </noscript>
+  </body>
+</html>

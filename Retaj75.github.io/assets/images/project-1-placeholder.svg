@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+<title id="title">Project 1 image placeholder</title><desc id="desc">Replace this graphic with your actual project photo or screenshot.</desc>
+<rect width="900" height="600" rx="18" fill="#15161e"/>
+<rect x="25" y="25" width="850" height="550" rx="12" fill="none" stroke="#f59bb5" stroke-opacity=".22"/>
+<g fill="none" stroke="#f59bb5" stroke-width="3" opacity=".55"><path d="M70 110V70h40M790 70h40v40M830 490v40h-40M110 530H70v-40"/></g>
+<rect x="330" y="170" width="240" height="172" rx="14" fill="#f59bb5" fill-opacity=".05" stroke="#f59bb5" stroke-opacity=".7" stroke-width="3"/>
+<circle cx="400" cy="223" r="18" fill="#f59bb5" fill-opacity=".7"/>
+<path d="m345 325 60-64 42 38 49-57 59 83" fill="none" stroke="#f59bb5" stroke-width="4" stroke-linejoin="round"/>
+<text x="450" y="409" text-anchor="middle" fill="#f59bb5" font-size="19" font-family="monospace" letter-spacing="4">[ADD YOUR IMAGE]</text>
+<text x="450" y="448" text-anchor="middle" fill="#9e9eae" font-size="13" font-family="monospace" letter-spacing="2">PROJECT 01</text></svg>
