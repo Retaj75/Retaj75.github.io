@@ -1,41 +1,42 @@
-# [YOUR WEBSITE / PROJECT TITLE]
+# Project 4
 
 <!-- TODO: Describe your website and creative decisions in your own words. -->
-[YOUR OWN PROJECT DESCRIPTION]
+
+My game-ified website resume.
 
 ## Full-screen Ms. Pac-Man scroll journey
 
 The original Pac-Man template's maze and neutral image placeholders are retained. The entire browser is now the arcade world, and native scrolling controls a planned Ms. Pac-Man run. There is no framed game limited to the About page.
 
-| Encounter | Portfolio material |
-| --- | --- |
-| Ready / Home | Profile photo, name, title, introduction |
-| Power pellet | About introduction, background, education |
-| Ghost catch / 200 | Qualifications and courses |
-| Fruit / 300 | Activities |
-| Power pellet | Project 1, with title, description, and image |
-| Ghost catch / 400 | Project 2: Hour of Code |
-| Ghost catch / 800 | Project 3: Robotics |
-| Fruit / 500 | Skills and your own examples |
-| Level clear | Closing line, contact introduction, GitHub links |
+| Encounter         | Portfolio material                               |
+| ----------------- | ------------------------------------------------ |
+| Ready / Home      | Profile photo, name, title, introduction         |
+| Power pellet      | About introduction, background, education        |
+| Ghost catch / 200 | Qualifications and courses                       |
+| Fruit / 300       | Activities                                       |
+| Power pellet      | Project 1, with title, description, and image    |
+| Ghost catch / 400 | Project 2: Hour of Code                          |
+| Ghost catch / 800 | Project 3: Robotics                              |
+| Fruit / 500       | Skills and your own examples                     |
+| Level clear       | Closing line, contact introduction, GitHub links |
 
 Every player movement follows a corridor. The route visits all 331 open cells, clears 330 collectible cells including four power pellets, and ends with zero dots remaining. Game points describe the scripted arcade run, not personal achievements. The final score is computed from the route and visible bonuses.
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Main editable page with every personal and project placeholder |
-| `about.html`, `projects.html` | Complete static entry pages for the rubric's required URLs |
-| `style.css` | Full-viewport arcade world, content windows, HUD, responsive layouts |
-| `js/maze.js` | Original maze grid and corridor helpers |
-| `js/config.js` | GitHub username and narrative encounter definitions |
-| `js/scroll-model.js` | Valid route planning, score, collectibles, ghosts, rewind |
-| `js/motion.js` | Continuous speed-limited movement, gentle follow, and camera dead zone |
-| `js/renderer.js` | Full-screen maze, camera, original Ms. Pac-Man/bow/ghost/fruit drawing |
-| `js/app.js` | Native scroll, navigation, event references, motion/audio settings |
-| `assets/images/` | Original neutral profile and project placeholders |
-| `scripts/sync_pages.py` | Refresh About and Projects entry copies after edits |
+| File                          | Purpose                                                                |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `index.html`                  | Main editable page with every personal and project placeholder         |
+| `about.html`, `projects.html` | Complete static entry pages for the rubric's required URLs             |
+| `style.css`                   | Full-viewport arcade world, content windows, HUD, responsive layouts   |
+| `js/maze.js`                  | Original maze grid and corridor helpers                                |
+| `js/config.js`                | GitHub username and narrative encounter definitions                    |
+| `js/scroll-model.js`          | Valid route planning, score, collectibles, ghosts, rewind              |
+| `js/motion.js`                | Continuous speed-limited movement, gentle follow, and camera dead zone |
+| `js/renderer.js`              | Full-screen maze, camera, original Ms. Pac-Man/bow/ghost/fruit drawing |
+| `js/app.js`                   | Native scroll, navigation, event references, motion/audio settings     |
+| `assets/images/`              | Original neutral profile and project placeholders                      |
+| `scripts/sync_pages.py`       | Refresh About and Projects entry copies after edits                    |
 
 ## Preview
 
@@ -123,20 +124,9 @@ Tests check corridor continuity, reserved encounter cells, full maze coverage, u
 
 Visual pacing can be adjusted in the `motion` object in `js/config.js`. `maxSpeed` is measured in maze cells per second; `followTime` and `cameraTime` are measured in seconds.
 
-## Submission checklist
-
-- [ ] Replace all personal and project placeholders with my own writing.
-- [ ] Add my actual profile photo and images for all three course projects.
-- [ ] Refresh About and Projects entry copies after editing the main page.
-- [ ] Check desktop/mobile readability, jump links, scroll encounters, and motion settings.
-- [ ] Check the footer GitHub profile and repository icon.
-- [ ] Keep multiple real development commits in the public repository.
-- [ ] Finish the README in my own words.
-- [ ] Enable GitHub Pages and verify the public website URLs.
-- [ ] Export the complete actual AI chat as Markdown, including the relevant earlier versions. Do not substitute a generated summary.
-- [ ] Submit the live website URL, public repository URL, and full chat Markdown file.
-
 <!-- TODO: Add your honest development reflections and credits for assets you add. -->
+
+Used chatgpt to make the ms. pacman theme, and filled in the placeholders with my own details
 
 ## References
 
